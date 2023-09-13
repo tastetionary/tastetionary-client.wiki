@@ -17,10 +17,10 @@ export default function FunnelExample() {
     <>
       <Funnel>
         <Funnel.Step name="test1">
-          <Test1 />
+          <Test1 setStep={() => setStep('test2')} />
         </Funnel.Step>
         <Funnel.Step name="test2">
-          <Test2 />
+          <Test2 setStep={() => setStep('test1')} />
         </Funnel.Step>
       </Funnel>
     </>
@@ -63,9 +63,12 @@ const useFunnel = <T extends string[]>(steps: T, defaultStep: T[number]) => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const setStep = useCallback(() => {
-    router.push(`${pathname}?${params.toString()}`);
-  }, [params]);
+  const setStep = useCallback(
+    (step: T[number]) => {
+      router.push(`${pathname}?step=${step}`);
+    },
+    [params]
+  );
 
   const FunnelComponent = Object.assign(
     (props: Omit<FunnelProps<T>, 'step' | 'steps'>) => {
@@ -80,11 +83,12 @@ const useFunnel = <T extends string[]>(steps: T, defaultStep: T[number]) => {
 
 export default useFunnel;
 
+
 ```
 
-useFunnel 함수만 확인해보시면 될 것 같은데 코드를 보시면 `setStep`이라는 함수를 통해서 
+useFunnel 함수만 확인해보시면 될 것 같은데 코드를 보시면 `setStep`이라는 함수를 통해서 다음 페이지로 이동하게 됩니다. 
 
-
+추가적으로 궁금한사항 있으시면 말씀해주세요!
 
 📌 참고
 [관련 PR](https://github.com/bside-4team/4team-client/pull/25)
